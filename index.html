@@ -1901,10 +1901,14 @@ button.chip:hover {
 
 .nav{padding:0 max(20px,calc((100% - var(--page))/2))}
 .nav__brand{margin-left:0}
+.nav__title{line-height:1.1}
 .lightbox[hidden]{display:none}
 .site-in{animation:site-in .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes site-in{from{opacity:0;transform:translateY(14px)}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 56px;align-items:center;padding-bottom:48px}
+.hero__text{container-type:inline-size}
+/* a long name shrinks to stay on one line beside the pictures */
+.hero h1{font-size:max(36px,min(clamp(46px,7vw,96px),calc(100cqi / var(--n) / .37)))}
 .hero__role{margin:28px 0 0;font-size:19px}
 .hero__role+.hero__bio{margin-top:8px}
 .hero__wall{display:grid;grid-template-columns:repeat(3,clamp(110px,12.5vw,160px));gap:6px}
@@ -1935,7 +1939,7 @@ button.chip:hover {
 #nav{view-transition-name:nav}
 ::view-transition-group(nav){z-index:10}
 @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero__wall{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:600px){.nav__title{display:block}.nav__link{display:none}.main{padding-top:32px}.more__title{font-size:22px}}
+@media (max-width:600px){.nav{gap:10px}.nav__title{display:block;font-size:18px;line-height:1.1}.nav .btn{margin-left:2px}.nav__link{display:none}.main{padding-top:32px}.more__title{font-size:22px}}
 a.filerow__name{color:var(--text)}
 
 </style></head><body>
@@ -2116,7 +2120,7 @@ a.filerow__name{color:var(--text)}
     const dated = D.projects.some((p) => p.date);
     const opt = (v, label) => '<option value="' + v + '"' + (F.sort === v ? ' selected' : '') + '>' + label + '</option>';
     root.innerHTML =
-      '<div class="gallery"><section class="hero' + (firstPaint ? ' site-in' : '') + '"><div class="hero__text"><h1>' +
+      '<div class="gallery"><section class="hero' + (firstPaint ? ' site-in' : '') + '"><div class="hero__text"><h1 style="--n:' + Math.max(name.length + 1, 12) + '">' +
       (name ? t('by') + ' <br><em class="hero__name">' + e(name) + '</em>.' : t('my') + '<em>' + t('myEm') + '</em>.') + '</h1>' +
       (P.role ? '<p class="hero__role">' + e(tx(P, 'role')) + '</p>' : '') +
       (P.bio ? '<p class="hero__bio">' + e(tx(P, 'bio')) + '</p>' : '') +
